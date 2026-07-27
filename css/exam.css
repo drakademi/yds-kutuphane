@@ -1,0 +1,763 @@
+/*======================================================
+    SINAV MODU + TUZAK ROZETLERİ + KALIPLAR PANELİ
+======================================================*/
+
+/* ---------- Genel overlay ---------- */
+
+.examOverlay{
+
+    position:fixed;
+    inset:0;
+    background:#0b0b0b;
+    z-index:20000;
+
+    display:none;
+
+    overflow-y:auto;
+
+}
+
+.examOverlay.open{
+
+    display:block;
+
+}
+
+.examOverlayInner{
+
+    max-width:900px;
+    margin:0 auto;
+    padding:30px 24px 60px 24px;
+    position:relative;
+
+}
+
+.examClose{
+
+    position:fixed;
+    top:20px;
+    right:24px;
+
+    width:38px;
+    height:38px;
+
+    background:#1b1b1b;
+    border:1px solid #333;
+    color:#e6e6e6;
+    border-radius:50%;
+    font-size:16px;
+    cursor:pointer;
+    z-index:20001;
+
+}
+
+.examClose:hover{
+
+    background:#2a2a2a;
+
+}
+
+#examContent h2{
+
+    margin-top:0;
+    color:#ffffff;
+
+}
+
+#examContent h3{
+
+    color:#4da3ff;
+    font-size:15px;
+    margin-bottom:10px;
+
+}
+
+.examHint{
+
+    color:#9a9a9a;
+    font-size:14px;
+    line-height:1.6;
+    margin-bottom:24px;
+
+}
+
+/* ---------- Kurulum ekranı ---------- */
+
+.examSetupGrid{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+
+}
+
+@media (max-width:768px){
+
+    .examSetupGrid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+.examCheckList{
+
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:16px;
+
+}
+
+.examCheckRow{
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:10px 12px;
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+
+}
+
+.examCheckRow:hover{
+
+    background:#1d1d1d;
+
+}
+
+.examCheckCount{
+
+    margin-left:auto;
+    color:#8fbf8f;
+    font-size:12px;
+
+}
+
+.examNameInput{
+
+    width:100%;
+    padding:10px 12px;
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+    color:#e6e6e6;
+    font-size:14px;
+    margin-bottom:14px;
+
+}
+
+.examStartBtn{
+
+    background:#2d8cff;
+    color:#ffffff;
+    border:none;
+    border-radius:6px;
+    padding:12px 20px;
+    font-size:15px;
+    font-weight:600;
+    cursor:pointer;
+    width:100%;
+
+}
+
+.examStartBtn:hover{
+
+    background:#4da3ff;
+
+}
+
+.examDangerBtn{
+
+    background:#3a1414;
+    border:1px solid #e57373;
+    color:#e57373;
+    border-radius:6px;
+    padding:8px 14px;
+    cursor:pointer;
+    margin-top:12px;
+    width:100%;
+
+}
+
+/* ---------- Zayıf nokta özeti ---------- */
+
+.examWeakBox{
+
+    background:#141414;
+    border:1px solid #2d2d2d;
+    border-radius:8px;
+    padding:16px;
+    margin-bottom:20px;
+
+}
+
+.weakGroup{
+
+    margin-bottom:14px;
+
+}
+
+.weakGroupTitle{
+
+    font-size:13px;
+    color:#c9c9c9;
+    margin-bottom:8px;
+    font-weight:600;
+
+}
+
+.weakBar{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:6px;
+    font-size:13px;
+
+}
+
+.weakBarLabel{
+
+    width:150px;
+    flex-shrink:0;
+    color:#e6e6e6;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+
+}
+
+.weakBarTrack{
+
+    flex:1;
+    height:8px;
+    background:#232323;
+    border-radius:10px;
+    overflow:hidden;
+
+}
+
+.weakBarFill{
+
+    display:block;
+    height:100%;
+    background:#e57373;
+    border-radius:10px;
+
+}
+
+.weakBarCount{
+
+    width:20px;
+    text-align:right;
+    color:#9a9a9a;
+
+}
+
+.examWeakHint{
+
+    font-size:11px;
+    color:#777;
+    margin:8px 0 0 0;
+
+}
+
+/* ---------- Sınav geçmişi ---------- */
+
+.examHistoryList{
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    max-height:260px;
+    overflow-y:auto;
+
+}
+
+.examHistoryItem{
+
+    padding:10px 12px;
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+    cursor:pointer;
+
+}
+
+.examHistoryItem:hover{
+
+    background:#1d1d1d;
+
+}
+
+.examHistoryName{
+
+    font-weight:600;
+    color:#ffffff;
+    font-size:14px;
+
+}
+
+.examHistoryMeta{
+
+    color:#9a9a9a;
+    font-size:12px;
+    margin-top:2px;
+
+}
+
+/* ---------- Sınav çözme ekranı ---------- */
+
+.examTakingHeader{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:8px;
+
+}
+
+.examProgress{
+
+    color:#4da3ff;
+    font-weight:600;
+
+}
+
+.examTimer{
+
+    color:#ffd54f;
+    font-weight:700;
+    font-size:15px;
+    font-variant-numeric:tabular-nums;
+
+}
+
+.examAnsweredCount{
+
+    color:#8fbf8f;
+    font-weight:400;
+    font-size:12px;
+
+}
+
+.examSourceTag{
+
+    color:#9a9a9a;
+    font-size:12px;
+
+}
+
+.examQuestionText{
+
+    background:#ffffff;
+    color:#111111;
+    padding:20px;
+    border-radius:8px;
+    font-size:17px;
+    line-height:1.6;
+    margin-bottom:20px;
+    white-space:pre-line;
+
+}
+
+.examOptions{
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:24px;
+
+}
+
+.examOptionBtn{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:8px;
+    padding:14px 16px;
+    color:#e6e6e6;
+    font-size:15px;
+    text-align:left;
+    cursor:pointer;
+
+}
+
+.examOptionBtn:hover{
+
+    background:#1d1d1d;
+    border-color:#4da3ff;
+
+}
+
+.examOptionBtn.selected{
+
+    background:#0d2a4a;
+    border-color:#2d8cff;
+
+}
+
+.examOptionLetter{
+
+    width:28px;
+    height:28px;
+    flex-shrink:0;
+    border-radius:50%;
+    background:#2d2d2d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+
+}
+
+.examOptionBtn.selected .examOptionLetter{
+
+    background:#2d8cff;
+    color:#ffffff;
+
+}
+
+.examNavRow{
+
+    display:flex;
+    gap:10px;
+
+}
+
+.examNavRow button{
+
+    flex:1;
+    padding:12px;
+    border-radius:6px;
+    border:1px solid #2d2d2d;
+    background:#161616;
+    color:#e6e6e6;
+    cursor:pointer;
+    font-size:14px;
+
+}
+
+.examNavRow button:disabled{
+
+    opacity:.4;
+    cursor:not-allowed;
+
+}
+
+.examFinishBtn{
+
+    background:#2e7d32 !important;
+    border-color:#2e7d32 !important;
+    color:#ffffff !important;
+    font-weight:700;
+
+}
+
+/* ---------- Sonuç ekranı ---------- */
+
+.examScoreBox{
+
+    background:#141414;
+    border:1px solid #2d2d2d;
+    border-radius:10px;
+    padding:24px;
+    text-align:center;
+    margin-bottom:24px;
+
+}
+
+.examScoreName{
+
+    color:#9a9a9a;
+    font-size:14px;
+    margin-bottom:8px;
+
+}
+
+.examScoreBig{
+
+    font-size:42px;
+    font-weight:800;
+    color:#4da3ff;
+
+}
+
+.examScorePercent{
+
+    color:#8fbf8f;
+    margin-top:4px;
+
+}
+
+.examScoreDuration{
+
+    color:#ffd54f;
+    margin-top:8px;
+    font-size:14px;
+
+}
+
+.examWrongList{
+
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:24px;
+
+}
+
+.examWrongItem{
+
+    background:#161616;
+    border:1px solid #e5737355;
+    border-radius:8px;
+    padding:14px 16px;
+
+}
+
+.examWrongHeader{
+
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:6px;
+    font-size:12px;
+    color:#9a9a9a;
+    margin-bottom:8px;
+
+}
+
+.wrongMark{
+
+    color:#e57373;
+
+}
+
+.correctMark{
+
+    color:#81c784;
+
+}
+
+.examWrongQuestion{
+
+    color:#e6e6e6;
+    font-size:14px;
+    line-height:1.5;
+    margin-bottom:10px;
+
+}
+
+.examWrongTopics{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:8px;
+
+}
+
+.topicChip{
+
+    background:#1e3a5f;
+    color:#7FD0FF;
+    font-size:11px;
+    padding:3px 8px;
+    border-radius:20px;
+
+}
+
+.examWrongTraps{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:10px;
+
+}
+
+.examReviewBtn{
+
+    background:none;
+    border:1px solid #4da3ff;
+    color:#4da3ff;
+    border-radius:6px;
+    padding:6px 12px;
+    font-size:13px;
+    cursor:pointer;
+
+}
+
+.examReviewBtn:hover{
+
+    background:#0d2a4a;
+
+}
+
+/*======================================================
+    TUZAK ROZETLERİ (kategorize, renkli)
+    Çözüm panelindeki #trapCardSlot içine JS ile basılır.
+======================================================*/
+
+.trapChipRow{
+
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:10px;
+
+}
+
+.trapChip{
+
+    --trap-color:#bdbdbd;
+
+    flex-shrink:0;
+    background:#1a1a1a;
+    background:color-mix(in srgb, var(--trap-color) 18%, #141414);
+    border:1px solid var(--trap-color);
+    color:var(--trap-color);
+
+    font-size:11px;
+    font-weight:700;
+    padding:4px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+
+}
+
+.trapText{
+
+    color:#dcdcdc;
+    font-size:14px;
+    line-height:1.5;
+
+}
+
+/*======================================================
+    KALIPLAR (PATTERNS) PANELİ
+======================================================*/
+
+.patternList{
+
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+
+}
+
+.patternCard{
+
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-left:4px solid #ba68c8;
+    border-radius:6px;
+    padding:12px 16px;
+
+}
+
+.patternStructure{
+
+    color:#ba68c8;
+    font-weight:700;
+    font-size:15px;
+    margin-bottom:4px;
+
+}
+
+.patternMeaning{
+
+    color:#e6e6e6;
+    font-size:14px;
+    margin-bottom:6px;
+
+}
+
+.patternExample{
+
+    color:#9a9a9a;
+    font-size:13px;
+    font-style:italic;
+    margin-bottom:6px;
+
+}
+
+.patternSource{
+
+    color:#666;
+    font-size:11px;
+
+}
+
+/*======================================================
+    YANLIŞ SORU İNCELEME ÇUBUĞU
+    (Sınav sonucundan bir yanlışa tıklanınca görünür)
+======================================================*/
+
+.wrongReviewBar{
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+
+    padding:10px 20px;
+
+    background:#3a1414;
+    border-top:1px solid #e57373;
+    border-bottom:1px solid #e57373;
+
+}
+
+.wrongReviewBar button{
+
+    background:#1b1b1b;
+    border:1px solid #e57373;
+    color:#e57373;
+    border-radius:6px;
+    padding:8px 14px;
+    font-size:13px;
+    cursor:pointer;
+
+}
+
+.wrongReviewBar button:hover{
+
+    background:#4a1a1a;
+
+}
+
+.wrongReviewBar button:disabled{
+
+    opacity:.35;
+    cursor:not-allowed;
+
+}
+
+.wrongReviewLabel{
+
+    color:#ffb3b3;
+    font-size:13px;
+    font-weight:600;
+
+}
+
+#btnExitWrongReview{
+
+    width:34px;
+    padding:8px 0;
+
+}

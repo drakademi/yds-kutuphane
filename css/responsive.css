@@ -1,0 +1,139 @@
+/*======================================================
+    İNGİLİZCE SORU ANALİZ KÜTÜPHANESİ
+    RESPONSIVE V2
+======================================================*/
+
+/* ---------- Tablet (<=1024px) ---------- */
+
+@media (max-width: 1024px){
+
+    #mainContainer{
+
+        grid-template-columns: 1fr 1fr;
+
+    }
+
+    #questionViewer{
+
+        font-size:16px;
+
+    }
+
+    #toolbarButtons button{
+
+        font-size:12px;
+        height:36px;
+        padding:0 10px;
+
+    }
+
+}
+
+/* ---------- Küçük tablet / büyük telefon (<=768px) ---------- */
+
+@media (max-width: 768px){
+
+    #mainContainer{
+
+        display:flex;
+        flex-direction:column;
+
+    }
+
+    #viewerPanel{
+
+        height:50vh;
+
+    }
+
+    #rightPanel{
+
+        border-left:none;
+        border-top:1px solid #2d2d2d;
+        height:50vh;
+
+    }
+
+    #topBar{
+
+        flex-wrap:wrap;
+        height:auto;
+        padding:8px 12px;
+        gap:8px;
+
+    }
+
+    #toolbarRow{
+
+        flex-direction:column;
+        align-items:stretch;
+
+    }
+
+    #toolbarButtons{
+
+        justify-content:center;
+
+    }
+
+    #logoText{
+
+        font-size:14px;
+
+    }
+
+    #bottomButtons{
+
+        grid-template-columns:repeat(2,1fr);
+        grid-auto-rows:38px;
+        gap:8px;
+
+    }
+
+    .solutionLayout{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ---------- Telefon (<=480px) ---------- */
+
+@media (max-width: 480px){
+
+    #questionViewer{
+
+        font-size:15px;
+        padding:14px;
+
+    }
+
+    #panelContent{
+
+        padding:10px;
+
+    }
+
+    #toolbarButtons button{
+
+        height:34px;
+        font-size:11px;
+        padding:0 8px;
+
+    }
+
+    .tooltip{
+
+        max-width:90vw;
+
+    }
+
+    #adminPanel{
+
+        width:100%;
+        right:-100%;
+
+    }
+
+}

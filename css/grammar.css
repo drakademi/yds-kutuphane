@@ -1,0 +1,393 @@
+/*======================================================
+    İNGİLİZCE SORU ANALİZ KÜTÜPHANESİ
+    GRAMMAR SKELETON + SOLUTION PANEL STYLES V1
+    (ChatGPT çıktısındaki HTML bu class isimlerini kullanmalı)
+======================================================*/
+
+/*------------------------------------------------
+    GRAMER İSKELETİ - genel çerçeve
+    (question.grammar alanı bu container içine basılır)
+-------------------------------------------------*/
+
+.grammarBlock{
+
+    display:grid;
+    /* Resim 5'teki orijinal tasarım: solda cümle/renkli iskelet,
+       sağda analiz kartları — tam %50-%50, her biri kendi
+       içinde kayar (sayfa taşmaz). */
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+
+    height:100%;
+    min-height:0;
+
+}
+
+.grammarBlock .grammarSentence{
+
+    display:flex;
+    flex-wrap:wrap;
+    align-content:flex-start;
+    align-items:flex-end;
+    gap:6px 10px;
+
+    padding:14px;
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+
+    min-height:0;
+    overflow-y:auto;
+
+    font-size:17px;
+    line-height:1.6;
+
+}
+
+/*------------------------------------------------
+    Her sözcük/öbek: üstte İngilizce kelime,
+    altında etiket kutucuğu (SUBJECT / VERB / ...)
+-------------------------------------------------*/
+
+.gram-item{
+
+    position:relative;
+
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0;
+
+    margin:0 2px 22px 2px;
+
+}
+
+.gram-item .gram-word{
+
+    position:relative;
+
+    font-weight:700;
+
+    padding:0 6px 6px 6px;
+
+    border-bottom:2px solid var(--gram-color, #4fc3f7);
+
+}
+
+/* Ayıraç uçları — kutu/çerçeve DEĞİL, sadece iki ucundan
+   aşağı sarkan küçük işaretler (referans görseldeki bracket
+   stili). */
+.gram-item .gram-word::before,
+.gram-item .gram-word::after{
+
+    content:"";
+    position:absolute;
+    bottom:-2px;
+    width:2px;
+    height:6px;
+    background:var(--gram-color, #4fc3f7);
+
+}
+
+.gram-item .gram-word::before{ left:0; }
+.gram-item .gram-word::after{ right:0; }
+
+.gram-item .gram-tag{
+
+    position:absolute;
+    top:100%;
+    left:50%;
+    transform:translateX(-50%);
+    margin-top:8px;
+
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+
+    white-space:nowrap;
+
+}
+
+/* Kutudan etikete inen küçük bağlantı çizgisi (referans
+   görselindeki gibi). */
+.gram-item .gram-tag::before{
+
+    content:"";
+    position:absolute;
+    left:50%;
+    bottom:100%;
+    transform:translateX(-50%);
+    width:2px;
+    height:8px;
+    background:var(--gram-color, #4fc3f7);
+
+}
+
+/* Sözcük türlerine göre TEK renk kaynağı (--gram-color).
+   Bu değişken hem SOL taraftaki kelimeye/altı çizgiye HEM DE
+   SAĞ taraftaki numaralı analiz kartına (daire + başlık +
+   sol kenarlık) otomatik uygulanır — böylece ikisi arasında
+   her zaman birebir renk eşleşmesi garanti edilir. */
+
+.gram-subject    { --gram-color:#1E88E5; }   /* özne - mavi */
+.gram-verb       { --gram-color:#E53935; }   /* fiil - kırmızı */
+.gram-aux        { --gram-color:#6D4C41; }   /* yardımcı fiil - kahverengi */
+.gram-object     { --gram-color:#FB8C00; }   /* nesne - turuncu */
+.gram-time       { --gram-color:#43A047; }   /* zaman - yeşil */
+.gram-conj       { --gram-color:#607D8B; }   /* bağlaç - gri-mavi (okunaklı) */
+.gram-prep       { --gram-color:#00ACC1; }   /* edat - camgöbeği */
+.gram-noun       { --gram-color:#827717; }   /* isim - koyu zeytin */
+.gram-adj        { --gram-color:#D81B60; }   /* sıfat - pembe/magenta */
+.gram-adv        { --gram-color:#3949AB; }   /* zarf - indigo */
+.gram-determ     { --gram-color:#F9A825; }   /* belirteç - amber/altın */
+.gram-blank      { --gram-color:#757575; }   /* boşluk (----) - orta gri */
+.gram-complement { --gram-color:#8E24AA; }   /* tümleç - mor */
+
+/* Sol taraf: kelime metni + alt çizgi bu renkte */
+.gram-item{ color:var(--gram-color, #4fc3f7); }
+
+/* Sağ taraf: numaralı kartın dairesi + başlığı + sol
+   kenarlığı AYNI --gram-color değişkeninden beslenir. */
+.grammarAnalysis .gram-card{ border-left-color:var(--gram-color, #4fc3f7); }
+.grammarAnalysis .gram-card::before{ background:var(--gram-color, #4fc3f7); }
+.grammarAnalysis .gram-card-title{ color:var(--gram-color, #4fc3f7); }
+
+/*------------------------------------------------
+    SOL PANELDE (soru kartı, beyaz zemin) gösterilirken:
+    koyu tema kutusu yerine şeffaf/beyaz zemine uygun görünüm.
+-------------------------------------------------*/
+
+.questionGrammarSentence .grammarSentence{
+
+    background:transparent;
+    border:none;
+    padding:0 0 14px 0;
+    color:#111111;
+
+    font-size:19px;
+
+}
+
+.questionGrammarSentence .gram-tag{
+
+    color:inherit;
+
+}
+
+
+/*------------------------------------------------
+    Ayrıştırılan gruplar için ayraç/bracket görünümü
+    (ör. cümlecik ayırma: [ ... ] [ ... ])
+-------------------------------------------------*/
+
+.gram-bracket{
+
+    display:inline-flex;
+    align-items:center;
+    padding:2px 8px;
+    border:1px dashed #555;
+    border-radius:4px;
+    margin:2px 0;
+
+}
+
+/*------------------------------------------------
+    Analiz kartları (SUBJECT: ... / VERB: ... vb.
+    sağ tarafta İngilizce + Türkçe açıklama listesi)
+-------------------------------------------------*/
+
+.grammarAnalysis{
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    min-height:0;
+    overflow-y:auto;
+
+    /* Her karta otomatik numara vermek için sayaç başlat. */
+    counter-reset: gramStep;
+
+}
+
+.grammarAnalysis .gram-card{
+
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-left:4px solid var(--gram-color, #4fc3f7);
+    border-radius:4px;
+    padding:10px 14px;
+
+}
+
+.grammarAnalysis .gram-card::before{
+
+    counter-increment: gramStep;
+    content: counter(gramStep);
+
+    flex-shrink:0;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:var(--gram-color, #4fc3f7);
+    color:#0b0b0b;
+    font-size:12px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+}
+
+/* ÖNEMLİ: gram-card'ın içeriği (başlık/en/tr) mutlaka bu
+   wrapper içinde olmalı — yoksa numara dairesinin yanında
+   yan yana değil, alt alta dizilmezler. */
+.grammarAnalysis .gram-card-body{
+
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+
+}
+
+.grammarAnalysis .gram-card-title{
+
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.5px;
+    text-transform:uppercase;
+    color:var(--gram-color, #4fc3f7);
+    margin-bottom:4px;
+
+}
+
+.grammarAnalysis .gram-card-en{
+
+    font-weight:600;
+    color:var(--gram-color, #4fc3f7);
+
+}
+
+.grammarAnalysis .gram-card-tr{
+
+    color:#ffffff;
+    font-size:14px;
+    margin-top:2px;
+
+}
+
+/*======================================================
+    ÇÖZÜM PANELİ (8 başlıklı analiz)
+    1 Cümle Anlamı  2 Çözüm Stratejisi  3 Adım Adım Analiz
+    4 Gramer Analizi  5 Kelime Analizi  6 Tuzak Noktaları
+    7 Diğer Şıklar Neden Yanlış  8 Doğru Cevap ve Gerekçe
+======================================================*/
+
+.solutionGrid{
+
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+
+}
+
+.solutionCard{
+
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+    overflow:hidden;
+
+}
+
+.solutionCard .solutionHeader{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:8px 12px;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.3px;
+
+    color:#0b0b0b;
+
+}
+
+.solutionCard .solutionBody{
+
+    padding:12px 14px;
+    font-size:14px;
+    line-height:1.6;
+    color:#dcdcdc;
+
+}
+
+.solutionCard .solutionBody ul,
+.solutionCard .solutionBody ol{
+
+    padding-left:20px;
+    margin-top:4px;
+
+}
+
+.solutionCard .solutionBody li{
+
+    margin-bottom:4px;
+
+}
+
+/* Başlık numarasına göre renkler (görsel referanstaki sırayla) */
+
+.solutionCard.step-1 .solutionHeader{ background:#4fc3f7; } /* Cümle Anlamı */
+.solutionCard.step-2 .solutionHeader{ background:#81c784; } /* Çözüm Stratejisi */
+.solutionCard.step-3 .solutionHeader{ background:#ffb74d; } /* Adım Adım Analiz */
+.solutionCard.step-4 .solutionHeader{ background:#ba68c8; } /* Gramer Analizi */
+.solutionCard.step-5 .solutionHeader{ background:#4db6ac; } /* Kelime Analizi */
+.solutionCard.step-6 .solutionHeader{ background:#ffd54f; } /* Tuzak Noktaları */
+.solutionCard.step-7 .solutionHeader{ background:#e57373; } /* Diğer Şıklar Neden Yanlış */
+.solutionCard.step-8 .solutionHeader{ background:#66bb6a; } /* Doğru Cevap ve Gerekçe */
+
+/*------------------------------------------------
+    Çözüm ekranı iki kolonlu görünüm
+    (solda gramer iskeleti, sağda çözüm analizi)
+-------------------------------------------------*/
+
+.solutionLayout{
+
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    height:100%;
+    min-height:0;
+
+}
+
+.solutionLayout .solutionLeft,
+.solutionLayout .solutionRight{
+
+    min-height:0;
+    overflow-y:auto;
+
+}
+
+@media (max-width: 900px){
+
+    .solutionLayout{
+        grid-template-columns:1fr;
+        height:auto;
+    }
+
+    .grammarBlock{
+        grid-template-columns:1fr;
+        height:auto;
+    }
+
+}

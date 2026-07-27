@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>İNGİLİZCE SORU ANALİZ KÜTÜPHANESİ</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/tooltip.css">
+<link rel="stylesheet" href="css/grammar.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/exam.css">
+
+</head>
+
+<body>
+
+<div id="app">
+
+    <header id="topBar">
+
+    <div id="topLeft">
+
+        <span id="logoText">
+
+            İNGİLİZCE SORU ANALİZ KÜTÜPHANESİ
+
+        </span>
+
+    </div>
+
+    <div id="topRight">
+
+        <button id="btnZoomOut" title="Uzaklaştır">A-</button>
+        <button id="btnZoomIn" title="Yakınlaştır">A+</button>
+        <button id="btnExamMode" title="Sınav Modu">📝 SINAV</button>
+        <button id="btnSave" title="Favori ve notları kaydet">💾 Kaydet</button>
+        <button id="btnSettings">
+
+            ⚙
+
+        </button>
+<button id="btnAdmin">
+    ADMIN
+</button>
+    </div>
+
+</header>
+
+<!-- ARAÇ ÇUBUĞU: sınav/yıl seçimi + tüm panel butonları burada,
+     her zaman üstte sabit. Butona basınca ilgili içerik sağ
+     panelde (ve gramer/kelime/çözüm modlarında soldaki soru
+     üzerinde renkli olarak) açılır. -->
+<div id="toolbarRow">
+
+    <div id="toolbarSelectors">
+
+        <label class="toolbarLabel">SINAV</label>
+        <select id="examSelect"></select>
+
+        <label class="toolbarLabel">YIL</label>
+        <select id="periodSelect"></select>
+
+        <span id="questionInfo">SORU: 1</span>
+
+        <input type="number" id="questionJumpInput" class="questionJumpInput" placeholder="No.">
+        <button id="btnQuestionJump" class="questionJumpBtn" title="Soruya git">Git</button>
+
+    </div>
+
+    <div id="toolbarButtons">
+
+        <button id="btnAudio">🔊 SESLİ OKU</button>
+
+        <button id="btnTranslate">🇹🇷 TÜRKÇESİ</button>
+
+        <button id="btnGrammar">🧩 GRAMER İSKELETİ</button>
+
+        <button id="btnVocabulary">☰ KELİME LİSTESİ</button>
+
+        <button id="btnSolution">💡 ÇÖZÜM</button>
+
+        <button id="btnNotes">📝 NOTLARIM</button>
+
+        <button id="btnPatterns">🧷 KALIPLAR</button>
+
+        <button id="btnPractice">🎮 ALIŞTIRMA</button>
+
+    </div>
+
+</div>
+
+   <main id="mainContainer">
+
+    <section id="viewerPanel">
+
+    <!-- OCR SORUSU -->
+
+    <div id="questionViewer">
+
+    </div>
+
+</section>
+
+       <aside id="rightPanel">
+
+    <div id="panelContent">
+
+    </div>
+
+</aside>
+
+    </main>
+
+    <!-- ALT NAVİGASYON: tam genişlik -->
+
+    <!-- Sınav sonucundan bir yanlış soru incelenirken görünür -->
+    <div id="wrongReviewBar" class="wrongReviewBar" style="display:none;"></div>
+
+    <div id="bottomButtons">
+
+        <button id="btnPrevQuestion">
+
+            ← Önceki Soru
+
+        </button>
+
+        <button id="btnFavorite">
+
+            ★ Favori
+
+        </button>
+
+        <button id="btnReport">
+
+            ⚑ Soruyu Bildir
+
+        </button>
+
+        <button id="btnNextQuestion">
+
+            Sonraki Soru →
+
+        </button>
+
+    </div>
+
+</div>
+<div class="tooltip">
+
+    <div class="tooltip-header">
+
+        <div class="tooltip-word">
+            <span class="tooltip-word-text"></span>
+            <button class="tooltip-speak" id="tooltipSpeak" title="Kelimeyi seslendir">🔊</button>
+        </div>
+
+        <div class="tooltip-type"></div>
+
+    </div>
+
+    <div class="tooltip-body">
+
+        <div class="tooltip-row tooltip-meaning-row">
+            <span class="tooltip-label">Türkçe:</span>
+            <span class="tooltip-meaning"></span>
+        </div>
+
+        <div class="tooltip-phonetic"></div>
+
+        <div class="tooltip-row tooltip-synonym-row">
+            <span class="tooltip-label">Eş anlamlı:</span>
+            <span class="tooltip-synonym"></span>
+        </div>
+
+        <div class="tooltip-row tooltip-antonym-row">
+            <span class="tooltip-label">Zıt anlamlı:</span>
+            <span class="tooltip-antonym"></span>
+        </div>
+
+        <div class="tooltip-example-block">
+            <div class="tooltip-label">Örnek cümle:</div>
+            <div class="tooltip-example"></div>
+            <div class="tooltip-example-tr"></div>
+        </div>
+
+    </div>
+
+    <div class="tooltip-footer"></div>
+ 
+</div>
+<div id="examOverlay" class="examOverlay">
+
+    <div class="examOverlayInner">
+
+        <button id="btnCloseExam" class="examClose" title="Sınav modundan çık">✕</button>
+
+        <div id="examContent"></div>
+
+    </div>
+
+</div>
+
+<div id="adminPanel" class="adminPanel">
+
+    <div class="adminHeader">
+
+    <div class="adminTabs">
+
+        <button id="btnPromptTab">SORU PROMPT</button>
+
+        <button id="btnJsonTab">JSON</button>
+
+        <button id="btnSettingsTab">AYARLAR</button>
+
+    </div>
+
+    <button id="btnCloseAdmin">✕</button>
+
+</div>
+
+    <div class="adminBody">
+<textarea id="adminInput"
+
+placeholder="GPT çıktısını buraya yapıştır..."
+style="width:100%;height:350px;"></textarea>
+
+
+<button id="btnAdminSave">
+
+KAYDET
+</button>
+<br><br>
+
+<div id="adminStatus"></div>
+<hr>
+
+<div id="adminPreview"></div>
+<hr>
+
+<div id="adminJson"></div>
+    </div>
+
+</div>
+
+<script src="js/core/loader.js"></script>
+<script src="js/data/trapCategories.js"></script>
+<script src="js/data/questionTypes.js"></script>
+<script src="js/data/questions.js"></script>
+<script src="js/data/yds/yds_2024-1.js"></script>
+<script src="js/data/yds/yds_2024-2.js"></script>
+<script src="js/data/yds/yds_2025-1.js"></script>
+<script src="js/data/yds/yds_2025-2.js"></script>
+<script src="js/model/questionModel.js"></script>
+
+
+<script src="js/data/questionIndex.js"></script>
+
+
+
+<script src="js/viewer/search.js"></script>
+
+<script src="js/viewer/panels.js"></script>
+
+<script src="js/viewer/tooltip.js"></script>
+<script src="js/viewer/audio.js"></script>
+
+<script src="js/viewer/practice.js"></script>
+
+<script src="js/viewer/viewer.js"></script>
+
+<script src="js/admin/admin.js"></script>
+<script src="js/exam/exam.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

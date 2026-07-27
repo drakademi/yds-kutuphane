@@ -1,0 +1,837 @@
+/*====================================
+
+QUESTION LIST
+
+====================================*/
+
+.questionItem{
+
+    width:100%;
+
+    height:42px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-bottom:1px solid #2b2b2b;
+
+    cursor:pointer;
+
+    transition:.2s;
+
+    font-size:15px;
+
+    user-select:none;
+
+}
+
+.questionItem:hover{
+
+    background:#1d1d1d;
+
+}
+
+.questionItem.active{
+
+    background:#0066cc;
+
+    color:white;
+
+    font-weight:bold;
+
+}
+
+.questionText{
+
+    white-space:pre-line;
+
+    font-size:18px;
+
+    line-height:1.55;
+
+    font-weight:500;
+margin-top:0;
+padding-top:0;
+
+}
+
+.questionOptions{
+
+    margin-top:18px;
+
+}
+
+.questionOptions div{
+
+    margin:10px 0;
+
+    font-size:18px;
+
+}
+
+/*====================================
+AUDIO PANEL
+====================================*/
+
+.audioPanel{
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+}
+
+.audioToolbar{
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+
+}
+
+.audioBtn{
+
+    width:42px;
+    height:42px;
+
+    border:1px solid #2d2d2d;
+    background:#181818;
+    color:#4da3ff;
+
+    border-radius:6px;
+
+    cursor:pointer;
+
+    font-size:18px;
+}
+
+.audioBtn:hover{
+
+    background:#252525;
+
+}
+
+.audioProgress{
+
+    width:100%;
+    height:8px;
+
+    background:#2a2a2a;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+}
+
+.audioBar{
+
+    width:0%;
+    height:100%;
+
+    background:#2d8cff;
+
+    transition:width .15s linear;
+
+}
+
+.audioBtn.active{
+
+    background:#2d8cff;
+    color:#ffffff;
+    border-color:#2d8cff;
+
+}
+
+.audioInfo{
+
+    display:flex;
+    justify-content:space-between;
+    color:#bfbfbf;
+    font-size:12px;
+
+}
+
+.audioSpeed{
+
+    display:flex;
+    justify-content:center;
+    gap:8px;
+
+}
+/*====================================
+    YENİ ÖZELLİKLER: FAVORİ / NOTLAR /
+    YAKINLAŞTIR / ADMIN SEKMELERİ
+====================================*/
+
+/* ---------- Favori butonu ---------- */
+
+#btnFavorite.active{
+
+    background:#3a3200;
+    border-color:#ffd54f;
+    color:#ffd54f;
+
+}
+
+/* ---------- Üst menü: Yakınlaştır / Kaydet / Ayarlar ---------- */
+
+#btnZoomIn,
+#btnZoomOut,
+#btnSave{
+
+    background:#161616;
+    border:1px solid #2d2d2d;
+    color:#e6e6e6;
+    border-radius:5px;
+    padding:6px 10px;
+    cursor:pointer;
+    font-size:13px;
+    margin-right:6px;
+
+}
+
+#btnZoomIn:hover,
+#btnZoomOut:hover,
+#btnSave:hover{
+
+    background:#222222;
+
+}
+
+/* ---------- Notlarım paneli ---------- */
+
+.notesPanel{
+
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+
+}
+
+.notesPanel p{
+
+    color:#9a9a9a;
+    font-size:13px;
+    margin:0;
+
+}
+
+.notesPanel textarea{
+
+    width:100%;
+    min-height:220px;
+    resize:vertical;
+
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+    color:#e6e6e6;
+    padding:10px;
+    font-size:14px;
+    line-height:1.5;
+    font-family:inherit;
+
+}
+
+.notesPanel textarea:focus{
+
+    outline:none;
+    border-color:#4da3ff;
+
+}
+
+/* ---------- Admin panel sekmeleri ---------- */
+
+.adminTabs button.activeTab{
+
+    background:#2d8cff;
+    color:#ffffff;
+    border-color:#2d8cff;
+
+}
+
+#adminJson textarea{
+
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+    color:#e6e6e6;
+    font-family:monospace;
+    font-size:12px;
+    padding:10px;
+
+}
+
+#adminJson ul{
+
+    padding-left:20px;
+
+}
+
+#btnResetCustomQuestions{
+
+    background:#3a1414;
+    border:1px solid #e57373;
+    color:#e57373;
+    border-radius:5px;
+    padding:8px 14px;
+    cursor:pointer;
+    margin-top:10px;
+
+}
+
+#btnResetCustomQuestions:hover{
+
+    background:#4a1a1a;
+
+}
+
+/*====================================
+    KELİME LİSTESİ PANELİ (tablo)
+====================================*/
+
+.vocabList{
+
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+
+}
+
+.vocabHeading{
+
+    color:#4da3ff;
+    font-size:14px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    margin:14px 0 6px 0;
+
+}
+
+.vocabHeading:first-child{
+
+    margin-top:0;
+
+}
+
+.vocabTable{
+
+    width:100%;
+    border-collapse:collapse;
+    font-size:14px;
+
+}
+
+.vocabTable tr{
+
+    border-bottom:1px solid #232323;
+
+}
+
+.vocabTable tr:hover{
+
+    background:#181818;
+
+}
+
+.vocabTable td{
+
+    padding:8px 6px;
+    vertical-align:top;
+
+}
+
+.vocabWord{
+
+    color:#ffffff;
+    font-weight:600;
+    white-space:nowrap;
+
+}
+
+.vocabPhonetic{
+
+    color:#7FD0FF;
+    white-space:nowrap;
+    font-size:13px;
+
+}
+
+.vocabMeaning{
+
+    color:#c9c9c9;
+
+}
+
+/*====================================
+    PANEL BAŞLIĞI (sağ panelde her
+    sekme için ortak başlık stili)
+====================================*/
+
+.panelHeading{
+
+    color:#4da3ff;
+    font-size:15px;
+    margin:0 0 14px 0;
+    padding-bottom:10px;
+    border-bottom:1px solid #2d2d2d;
+
+}
+
+/*====================================
+    KELİME LİSTESİ ARAMA KUTUSU
+====================================*/
+
+.vocabSearchRow{
+
+    margin-bottom:12px;
+
+}
+
+.vocabSearchInput{
+
+    width:100%;
+    padding:10px 12px;
+    background:#161616;
+    border:1px solid #2d2d2d;
+    border-radius:6px;
+    color:#e6e6e6;
+    font-size:14px;
+
+}
+
+.vocabSearchInput:focus{
+
+    outline:none;
+    border-color:#4da3ff;
+
+}
+
+.vocabTable thead th{
+
+    text-align:left;
+    padding:8px 6px;
+    color:#4da3ff;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    border-bottom:1px solid #2d2d2d;
+
+}
+
+.vocabSpeakBtn{
+
+    background:#2d8cff;
+    border:none;
+    color:#ffffff;
+    border-radius:50%;
+    width:26px;
+    height:26px;
+    font-size:12px;
+    cursor:pointer;
+
+}
+
+.vocabSpeakBtn:hover{
+
+    background:#4da3ff;
+
+}
+
+/*====================================
+    SORU TİPİ ROZETİ (çalışma modu,
+    sınav modunda gösterilmez)
+====================================*/
+
+.questionTypeBadge{
+
+    display:inline-block;
+    background:color-mix(in srgb, var(--badge-color) 15%, #ffffff);
+    background:var(--badge-color);
+    color:#ffffff;
+
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.4px;
+    text-transform:uppercase;
+
+    padding:4px 12px;
+    border-radius:20px;
+
+    margin-bottom:12px;
+
+}
+
+/*====================================
+    BİRLEŞİK (COMPOUND) PARAGRAF
+    SORULARI — tek kayan pencerede
+    paragraf + tüm alt soru seçenekleri
+====================================*/
+
+.compoundRangeBadge{
+
+    display:inline-block;
+    background:#2d8cff;
+    color:#ffffff;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.4px;
+    padding:4px 12px;
+    border-radius:20px;
+    margin-bottom:14px;
+
+}
+
+.compoundPassage{
+
+    line-height:1.8;
+    font-size:17px;
+    margin-bottom:22px;
+    padding-bottom:18px;
+    border-bottom:2px dashed #d0d0d0;
+
+}
+
+.blankNumBadge{
+
+    display:inline-block;
+    background:#111111;
+    color:#ffffff;
+    font-size:11px;
+    font-weight:800;
+    padding:1px 6px;
+    border-radius:4px;
+    margin-right:2px;
+    vertical-align:middle;
+
+}
+
+.blankMark{
+
+    color:#999999;
+    font-weight:700;
+    margin-right:2px;
+
+}
+
+.compoundSubQuestions{
+
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+
+}
+
+.subQuestionBlock{
+
+    background:#fafafa;
+    border:1px solid #e0e0e0;
+    border-radius:8px;
+    padding:14px 16px;
+
+}
+
+.subQuestionNumber{
+
+    font-weight:800;
+    font-size:16px;
+    color:#2d8cff;
+    margin-bottom:8px;
+
+}
+
+.subQuestionOptions div{
+
+    padding:3px 0;
+    font-size:15px;
+
+}
+
+/*====================================
+    BİRLEŞİK SORU ÇÖZÜM BLOKLARI
+====================================*/
+
+.compoundSolutionBlock{
+
+    margin-bottom:24px;
+    padding-bottom:20px;
+    border-bottom:1px solid #2d2d2d;
+
+}
+
+.compoundSolutionBlock:last-child{
+
+    border-bottom:none;
+
+}
+
+.compoundSolutionHeading{
+
+    color:#4da3ff;
+    font-size:14px;
+    margin-bottom:10px;
+
+}
+
+/*====================================
+    BİRLEŞİK SORU — GRAMER MODU
+    (tüm alt boşlukların cümleleri
+    tek pencerede, "Soru N:" etiketli)
+====================================*/
+
+.compoundGrammarLabel{
+
+    display:block;
+    font-weight:800;
+    font-size:13px;
+    color:#2d8cff;
+    margin-top:18px;
+    margin-bottom:8px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+
+}
+
+.compoundGrammarSentence:first-child .compoundGrammarLabel:first-child{
+
+    margin-top:0;
+
+}
+
+/*====================================
+    ŞIK BAZLI GRAMER İSKELETİ (V17)
+====================================*/
+
+.optionGrammarBlock{
+
+    display:flex;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px dashed #e0e0e0;
+
+}
+
+.optionGrammarBlock:last-child{
+
+    border-bottom:none;
+
+}
+
+.optionGrammarLetter{
+
+    font-weight:800;
+    color:#2d8cff;
+    flex-shrink:0;
+    padding-top:2px;
+
+}
+
+.optionGrammarContent{
+
+    flex:1;
+    line-height:1.9;
+
+}
+
+.optionTranslation{
+
+    color:#777777;
+    font-size:14px;
+    font-style:italic;
+    margin-top:4px;
+
+}
+
+.optionPlainText{
+
+    color:#333333;
+
+}
+
+.optionTranslationRow{
+
+    padding:4px 0;
+    font-size:14px;
+
+}
+
+.subQuestionTranslationBlock{
+
+    margin-bottom:16px;
+
+}
+
+/*====================================
+    SORUYA DİREKT GEÇİŞ KUTUSU (V18)
+====================================*/
+
+.questionJumpInput{
+
+    width:56px;
+    padding:4px 6px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:13px;
+    margin-left:8px;
+
+}
+
+.questionJumpBtn{
+
+    padding:4px 10px;
+    border-radius:6px;
+    background:#2d8cff;
+    color:#fff;
+    border:none;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    margin-left:4px;
+
+}
+
+.questionJumpBtn:hover{
+
+    background:#1c6fd8;
+
+}
+
+/*====================================
+    ALIŞTIRMA OYUNU (V20 — okunabilirlik düzeltmesi)
+    Genel tema koyu (#e6e6e6 açık gri yazı) olduğu için, açık
+    arka planlı bu kutularda TÜM yazı renkleri BURADA açıkça
+    koyu (#1a1a1a) olarak belirtiliyor — aksi halde miras alınan
+    açık gri yazı, açık arka plan üzerinde neredeyse görünmez olur.
+====================================*/
+
+.practiceIntro{ color:#b0b0b0; font-size:13px; margin-bottom:16px; font-weight:500; }
+
+.practiceMenu{ display:flex; flex-direction:column; gap:10px; }
+
+.practiceModeBtn{
+    padding:14px; border-radius:8px; border:1px solid #ccc;
+    background:#fafafa; color:#1a1a1a; font-size:15px; font-weight:700; cursor:pointer;
+    text-align:left; transition:background .15s;
+}
+.practiceModeBtn:hover{ background:#eef4ff; border-color:#2d8cff; }
+
+.practiceScore{ font-size:13px; color:#cfcfcf; font-weight:700; margin-bottom:10px; }
+
+.practiceQuestion{ font-size:17px; font-weight:800; color:#ffffff; margin-bottom:16px; }
+
+.practiceOptions{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+
+.practiceOptionBtn{
+    padding:12px; border-radius:8px; border:2px solid #ccc;
+    background:#fff; color:#1a1a1a; text-align:left; cursor:pointer;
+    font-size:14px; font-weight:600;
+}
+.practiceOptionBtn:hover:not(:disabled){ background:#f0f0f0; }
+.practiceOptionBtn.correct{ background:#c8f0c8; border-color:#2e9e2e; color:#0d4f0d; font-weight:800; }
+.practiceOptionBtn.wrong{ background:#f8d0d0; border-color:#d13030; color:#7a1414; font-weight:800; }
+.practiceOptionBtn:disabled{ cursor:default; }
+
+.practiceResult{ font-size:22px; font-weight:800; color:#ffffff; margin:20px 0; text-align:center; }
+
+.practiceBackBtn{
+    padding:8px 16px; border-radius:6px; border:none;
+    background:#2d8cff; color:#fff; font-weight:700; cursor:pointer;
+    margin-right:8px; margin-top:8px;
+}
+.practiceBackBtn:hover{ background:#1c6fd8; }
+
+.matchingGrid{ display:flex; gap:16px; margin-bottom:14px; }
+.matchingCol{ flex:1; display:flex; flex-direction:column; gap:8px; }
+.matchItem{
+    padding:10px; border:2px solid #ccc; border-radius:6px;
+    background:#fff; color:#1a1a1a; cursor:pointer; font-size:13px;
+    font-weight:600; text-align:center;
+}
+.matchItem.selected{ border-color:#2d8cff; background:#dce9ff; color:#0a3d7a; font-weight:800; }
+.matchItem.matched{ background:#c8f0c8; border-color:#2e9e2e; color:#0d4f0d; cursor:default; font-weight:800; opacity:.85; }
+.matchItem.wrongFlash{ background:#f8d0d0; border-color:#d13030; color:#7a1414; font-weight:800; }
+
+.matchingProgress{ font-size:13px; color:#cfcfcf; font-weight:700; margin-bottom:10px; }
+
+.dragTerms{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+.dragItem{
+    padding:8px 12px; border-radius:6px; background:#2d8cff; color:#fff;
+    cursor:grab; font-size:13px; font-weight:700;
+}
+.dropTargets{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.dropTarget{
+    padding:12px; border:2px dashed #999; border-radius:6px;
+    color:#333; font-size:13px; font-weight:600; min-height:20px; background:#fafafa;
+}
+.dropTarget.filled.correct{ border:2px solid #2e9e2e; background:#c8f0c8; color:#0d4f0d; font-weight:800; }
+.dropTarget.wrongFlash{ border-color:#d13030; background:#f8d0d0; color:#7a1414; }
+
+/*====================================
+    BENZER SORU (V18)
+====================================*/
+
+.similarPromptBox{
+    width:100%; min-height:180px; padding:10px; border:1px solid #ddd;
+    border-radius:8px; font-family:monospace; font-size:12px;
+    resize:vertical; margin-bottom:10px; box-sizing:border-box;
+}
+
+.similarApiDetails{ margin-top:20px; font-size:13px; color:#666; }
+.similarApiDetails summary{ cursor:pointer; font-weight:600; }
+
+.similarApiKeyInput{
+    width:100%; padding:8px; border:1px solid #ddd; border-radius:6px;
+    margin:10px 0; box-sizing:border-box; font-size:13px;
+}
+
+.similarApiOutput{
+    margin-top:14px; padding:14px; background:#f5f5f5; border-radius:8px;
+    font-size:13px; line-height:1.7; white-space:pre-wrap;
+}
+
+/*====================================
+    BENZER SORU — KAYIT SİSTEMİ (V18.1)
+====================================*/
+
+.similarSaveManual{
+    margin-top:24px; padding-top:16px; border-top:1px solid #eee;
+}
+
+.similarSavedList{
+    margin-top:24px; padding-top:16px; border-top:1px solid #eee;
+}
+
+.similarSavedItem{
+    background:#fafafa; border:1px solid #e0e0e0; border-radius:8px;
+    padding:12px; margin-bottom:12px;
+}
+
+.similarSavedDate{
+    font-size:11px; color:#999; margin-bottom:6px;
+}
+
+.similarSavedText{
+    font-size:13px; line-height:1.7; white-space:pre-wrap; margin-bottom:8px;
+}
+
+.similarDeleteBtn{
+    padding:4px 10px; border-radius:6px; border:1px solid #e74c3c;
+    background:#fff; color:#e74c3c; font-size:12px; cursor:pointer;
+}
+.similarDeleteBtn:hover{ background:#fddede; }
+
+/*====================================
+    KALIP ÖRNEĞİ TÜRKÇE ÇEVİRİSİ (V22)
+====================================*/
+.patternExampleTranslation{
+    color:#8a8a8a;
+    font-size:13px;
+    font-style:italic;
+    margin-top:2px;
+    margin-bottom:6px;
+}

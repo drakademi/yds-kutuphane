@@ -1,0 +1,379 @@
+/*====================================================
+
+    İNGİLİZCE SORU ANALİZ KÜTÜPHANESİ
+    LAYOUT V2 — araç çubuğu üstte, tam genişlik alt nav
+
+====================================================*/
+
+html,
+body{
+
+    width:100%;
+    height:100%;
+
+}
+
+#app{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+
+/*======================
+        TOP BAR
+=======================*/
+
+#topBar{
+
+    height:60px;
+    flex-shrink:0;
+
+    border-bottom:1px solid #2d2d2d;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 20px;
+
+}
+
+#topLeft{
+
+    display:flex;
+    align-items:center;
+    gap:18px;
+
+}
+
+#logoText{
+
+    font-size:16px;
+    font-weight:bold;
+
+}
+
+#questionInfo{
+
+    color:#4da3ff;
+    font-size:14px;
+    font-weight:700;
+    margin-left:8px;
+    padding-left:12px;
+    border-left:1px solid #2d2d2d;
+
+}
+
+#topRight{
+
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+}
+
+
+/*======================
+     ARAÇ ÇUBUĞU
+     (sınav/yıl seçimi + tüm panel butonları — her zaman üstte)
+=======================*/
+
+#toolbarRow{
+
+    flex-shrink:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    flex-wrap:nowrap;
+
+    gap:12px;
+
+    padding:10px 20px;
+
+    border-bottom:1px solid #2d2d2d;
+
+    background:#131313;
+
+    overflow-x:auto;
+
+}
+
+#toolbarSelectors{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-shrink:0;
+
+}
+
+.toolbarLabel{
+
+    color:#7a7a7a;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+
+}
+
+#toolbarSelectors select{
+
+    height:34px;
+    padding:0 8px;
+    background:#1b1b1b;
+    border:1px solid #2d2d2d;
+    color:#e6e6e6;
+    border-radius:5px;
+
+}
+
+#toolbarButtons{
+
+    display:flex;
+    flex-wrap:nowrap;
+    flex-shrink:0;
+    gap:6px;
+
+}
+
+#toolbarButtons button{
+
+    height:38px;
+    padding:0 10px;
+
+    background:#1b1b1b;
+    border:1px solid #2d2d2d;
+    color:#e6e6e6;
+    border-radius:6px;
+
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+
+    white-space:nowrap;
+    flex-shrink:0;
+
+}
+
+#toolbarButtons button:hover{
+
+    background:#242424;
+
+}
+
+#toolbarButtons button.active{
+
+    background:#2d8cff;
+    border-color:#2d8cff;
+    color:#ffffff;
+
+}
+
+
+/*======================
+        ANA ALAN
+=======================*/
+
+#mainContainer{
+
+    flex:1;
+
+    min-height:0;
+
+    display:grid;
+
+    /* Soru bölümü ile buton/panel bölümü tam ortadan
+       %50 - %50 bölünsün. */
+    grid-template-columns: 1fr 1fr;
+
+}
+
+
+/*======================
+      SOL PANEL (SORU)
+=======================*/
+
+#viewerPanel{
+
+    display:flex;
+
+    flex-direction:column;
+
+    min-width:0;
+
+    min-height:0;
+
+    height:100%;
+
+    overflow:hidden;
+
+}
+
+#questionViewer{
+
+    flex:1;
+
+    min-height:0;
+
+    padding:20px 24px;
+
+    background:#ffffff;
+
+    color:#111111;
+
+    font-size:18px;
+
+    line-height:1.55;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+}
+
+
+/*======================
+      SAĞ PANEL
+=======================*/
+
+#rightPanel{
+
+    border-left:1px solid #2d2d2d;
+
+    display:flex;
+
+    flex-direction:column;
+
+    min-height:0;
+
+    overflow:hidden;
+
+}
+
+#panelContent{
+
+    flex:1;
+
+    min-height:0;
+
+    padding:20px;
+
+    overflow-y:auto;
+
+}
+
+
+/*======================
+   ALT NAVİGASYON (tam genişlik)
+=======================*/
+
+#bottomButtons{
+
+    flex-shrink:0;
+
+    height:60px;
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:10px;
+
+    padding:10px 20px;
+
+    border-top:1px solid #2d2d2d;
+
+}
+
+#bottomButtons button{
+
+    width:100%;
+
+    min-width:0;
+
+    height:38px;
+
+}
+
+
+/*======================
+   ADMIN PANEL
+=======================*/
+
+#adminPanel{
+
+    position:fixed;
+
+    top:0;
+
+    right:-700px;
+
+    width:700px;
+
+    height:100vh;
+
+    background:#1b1b1b;
+
+    transition:.3s;
+
+    z-index:9999;
+
+}
+
+#adminPanel.open{
+
+    right:0;
+
+}
+
+.adminHeader{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:15px;
+
+    border-bottom:1px solid #333;
+
+}
+
+.adminBody{
+
+    height:calc(100vh - 60px);
+
+    overflow:auto;
+
+    padding:15px;
+
+}
+
+.adminTabs{
+
+    display:flex;
+
+    gap:8px;
+
+}
+
+.adminTabs button{
+
+    width:auto;
+
+    padding:8px 14px;
+
+    height:36px;
+
+}
